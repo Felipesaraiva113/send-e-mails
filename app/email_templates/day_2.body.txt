@@ -1,0 +1,22 @@
+Olá, {{ nome }}!
+
+Ontem foi preparação. Hoje é sobre o hábito que faz a diferença: constância vale mais do que intensidade.
+
+Em vez de tentar estudar tudo de uma vez, estabeleça uma meta de 30 minutos por dia. É o suficiente para fixar o que aprendeu e não acumular dúvidas.
+
+O que esperar da formação:
+- Exercícios corrigidos, passo a passo, para você nunca ficar parado num erro
+- Mini-projetos para montar seu portfólio no GitHub
+- Comunidade exclusiva para trocar com outros alunos
+- Suporte sempre que travar
+- Certificado digital ao concluir
+
+As aulas começam em 08 de fevereiro de 2027, segundas e terças. Até lá, mantenha o ritmo leve e a curiosidade alta.
+
+Me conta: qual tarefa do seu dia a dia você gostaria de automatizar com Python? Responder este e-mail já é o primeiro passo.
+
+Nos vemos na primeira aula.
+
+Equipe Formação Python
+
+Dúvidas? Fale com a gente: suporte@pythonprimeirospassos.com.br

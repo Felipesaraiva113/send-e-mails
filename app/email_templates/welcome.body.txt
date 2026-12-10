@@ -1,0 +1,23 @@
+Olá, {{ nome }}!
+
+Sua inscrição na Formação Python: Primeiros Passos está confirmada. Que bom ter você aqui.
+
+É um curso online e gratuito, feito para quem está começando do zero absoluto — sem jargão e sem pular etapas.
+
+O que você vai encontrar:
+- 10 aulas ao vivo e gravadas, segundas e terças (2 aulas por semana)
+- 20 horas de conteúdo, com exercícios corrigidos
+- Acesso às gravações e aos materiais por 1 ano
+- Certificado digital ao concluir
+- Início em 08 de fevereiro de 2027
+
+Nos próximos dois dias, vou te enviar dois e-mails curtos: um para preparar seu ambiente e outro para você começar com o pé direito. Só usamos ferramentas gratuitas.
+
+Para já: salve este remetente nos seus contatos e mova este e-mail para a caixa de entrada. Assim as próximas mensagens não caem no spam.
+
+E me conta: o que você mais quer conseguir fazer com Python? Basta responder a este e-mail. Vou ler todas as respostas.
+
+Um abraço,
+Equipe Formação Python
+
+Dúvidas? Fale com a gente: suporte@pythonprimeirospassos.com.br

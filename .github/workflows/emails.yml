@@ -1,0 +1,83 @@
+name: emails
+
+on:
+  repository_dispatch:
+    types: [welcome_email]
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      template:
+        description: "Template a forcar (auto = comportamento agendado)"
+        type: choice
+        options: [auto, welcome, day_1, day_2]
+        default: auto
+      dry_run:
+        description: "Simular sem enviar"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: email-sender
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name != 'schedule' || vars.ENABLE_SCHEDULE == 'true'
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+      EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      EMAIL_REPLY_TO: ${{ secrets.EMAIL_REPLY_TO }}
+      ALLOWED_RECIPIENTS: ${{ secrets.ALLOWED_RECIPIENTS }}
+      MAX_ATTEMPTS: ${{ vars.MAX_ATTEMPTS }}
+      SEND_CONCURRENCY: ${{ vars.SEND_CONCURRENCY }}
+      DB_SCHEMA_OWNER: ${{ vars.DB_SCHEMA_OWNER }}
+      TZ: America/Sao_Paulo
+      TIME_ZONE: America/Sao_Paulo
+      LOG_LEVEL: INFO
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Migrate automation schema
+        run: python -m app.migrate
+
+      - name: Send welcome (repository_dispatch)
+        if: github.event_name == 'repository_dispatch'
+        env:
+          DRY_RUN: "false"
+          WELCOME_STUDENT_ID: ${{ github.event.client_payload.student_id }}
+          WELCOME_NOME: ${{ github.event.client_payload.nome }}
+          WELCOME_EMAIL: ${{ github.event.client_payload.email }}
+        run: python -m app.main --mode welcome
+
+      - name: Send scheduled batch (cron)
+        if: github.event_name == 'schedule'
+        env:
+          DRY_RUN: ${{ vars.DRY_RUN }}
+        run: python -m app.main --mode scheduled
+
+      - name: Send manual (workflow_dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS="--mode scheduled"
+          if [ "${{ inputs.template }}" != "auto" ]; then
+            ARGS="$ARGS --template ${{ inputs.template }} --force"
+          fi
+          python -m app.main $ARGS

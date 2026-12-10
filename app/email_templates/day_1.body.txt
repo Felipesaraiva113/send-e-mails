@@ -1,0 +1,18 @@
+Olá, {{ nome }}!
+
+Hoje é o Dia 1 da sua jornada — e a tarefa é simples: preparar o terreno. Em uns 20 minutos você deixa tudo pronto para acompanhar as aulas sem travar.
+
+Faça assim:
+1. Instale o Python no seu computador. É gratuito, e o guia passo a passo cobre Windows e Mac.
+2. Crie uma pasta chamada "formacao-python" para guardar seus exercícios.
+3. Reserve cerca de 1 hora nos dias de aula (segundas e terças) para estudar e praticar.
+
+Não precisa ter experiência nenhuma. Nas primeiras aulas vamos ver lógica de programação, sintaxe, condicionais e laços — sempre com exemplos práticos.
+
+Travou em algum passo? Responda a este e-mail contando seu sistema (Windows ou Mac). A gente te ajuda a destravar.
+
+Um passo por vez, e você chega lá.
+
+Equipe Formação Python
+
+Dúvidas? Fale com a gente: suporte@pythonprimeirospassos.com.br
